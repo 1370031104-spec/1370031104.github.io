@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曲阳年俗——千年古县的新春记忆</title>
+    <style>
+        *{margin: 0; padding: 0; box-sizing: border-box;}
+        body{font-family: "微软雅黑", "宋体", serif; background-color: #fdf5e8; color: #333; line-height: 1.8;}
+        /* 顶部banner - 曲阳年俗实景背景 */
+        .banner{
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(rgba(220, 38, 38, 0.8), rgba(180, 83, 9, 0.7)), 
+                        url("https://pic1.imgdb.cn/item/697dcce2d7549199a6a1bfc4.jpg") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .banner::after{
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23fdf5e8' fill-opacity='1' d='M0,192L48,181.3C96,171,192,149,288,160C384,171,480,213,576,213.3C672,213,768,171,864,160C960,149,1056,171,1152,181.3C1248,192,1344,192,1392,192L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+        }
+        .banner h1{font-size: 42px; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);}
+        .banner p{font-size: 18px; max-width: 800px; padding: 0 20px;}
+        /* 容器样式 */
+        .container{max-width: 1200px; margin: 50px auto; padding: 0 20px;}
+        /* 年俗卡片 */
+        .custom-card{
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .card-img{width: 40%; height: 300px; overflow: hidden;}
+        .card-img img{width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;}
+        .card-img img:hover{transform: scale(1.05);}
+        .card-content{width: 60%; padding: 30px 40px;}
+        .card-content h2{
+            color: #c02626;
+            font-size: 26px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f8d16e;
+            display: inline-block;
+        }
+        .card-content p{font-size: 16px; margin-bottom: 15px;}
+        .card-content .tag{
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        /* 统一按钮样式 - 红金主题+hover变色 */
+        .custom-btn{
+            padding: 10px 22px;
+            background: #c02626;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+        .custom-btn:hover{
+            background: #9a2a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(200,38,38,0.2);
+        }
+        /* 返回顶部按钮 */
+        .back-to-top{
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #c02626;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        .back-to-top:hover{
+            background: #9a2a2a;
+            transform: scale(1.1);
+        }
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .banner h1{font-size: 32px;}
+            .card-img, .card-content{width: 100%;}
+            .card-img{height: 220px;}
+            .card-content{padding: 25px 20px;}
+            .card-content h2{font-size: 22px;}
+            .custom-btn{padding: 8px 18px; font-size: 15px;}
+        }
+        /* 底部 */
+        .footer{
+            background: #9a2a2a;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+        .footer p{font-size: 16px;}
+        .footer .copyright{margin-top: 10px; font-size: 14px; opacity: 0.8;}
+    </style>
+</head>
+<body>
+    <!-- 顶部banner -->
+    <div class="banner">
+        <div>
+            <h1>曲阳年俗——千年古县的新春记忆</h1>
+            <p>花灯映亮北岳春，非遗传承里的家乡年味</p>
+        </div>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <!-- 北岳庙灯会 - 第一张实景图 -->
+        <div class="custom-card">
+            <div class="card-img" style="order: 2;">
+                <img src="https://pic1.imgdb.cn/item/697dcce2d7549199a6a1bfc3.jpg" alt="北岳庙灯会">
+            </div>
+            <div class="card-content" style="order: 1;">
+                <h2>花灯映新春 古韵绽新颜</h2>
+                <p>正月里的北岳庙景区，是曲阳年味最浓的地方。“北岳京津冀新春灯会展”从正月初一持续至十六，6大主题灯组沿中轴线分布，“龙形长廊”“大拜年”等传统元素与现代光影科技交融，3D水幕激光电影打造震撼视觉盛宴。</p>
+                <p>夜幕降临，打铁花非遗表演将氛围推向高潮——艺人舀起铁水奋力抛向天空，化作漫天璀璨星雨，与古建轮廓相映成趣。灯会上还有美食集市、文创展区，更融入热门IP主题灯组，成为家庭游与打卡社交的新场景。</p>
+                <span class="tag">非遗展演</span>
+                <span class="tag">光影盛宴</span>
+                <span class="tag">新春打卡</span>
+                <button class="custom-btn" onclick="window.open('https://www.baidu.com/s?wd=曲阳北岳庙 打铁花 视频','_blank')">看打铁花视频</button>
+            </div>
+        </div>
+
+        <!-- 灵山花会 - 第二张实景图 -->
+        <div class="custom-card">
+            <div class="card-img">
+                <img src="https://pic1.imgdb.cn/item/697dcce2d7549199a6a1bfc4.jpg" alt="灵山花会">
+            </div>
+            <div class="card-content">
+                <h2>非遗过大年 花会闹新春</h2>
+                <p>农历正月初一至初八，灵山镇11个村轮番上演非遗花会，300余名表演者带来战鼓、大幡、擎阁、高跷、武术等12项省市级非遗项目。十几米高的大幡在青年手中或口叼、或头顶、或手舞，尽显绝活风采。</p>
+                <p>省级非遗曲阳擎阁最为引人注目，身着艳丽戏服的儿童在3米高的阁架上旋转翻腾、翻筋斗，古乐声中尽显灵动；形意八卦拳、绳镖等武术表演招式精湛，引得围观群众阵阵喝彩，非遗文化在欢声笑语中代代相传。</p>
+                <span class="tag">民俗展演</span>
+                <span class="tag">非遗传承</span>
+                <span class="tag">乡村年味</span>
+                <button class="custom-btn" onclick="window.open('https://www.baidu.com/s?wd=曲阳灵山花会 非遗介绍','_blank')">看非遗详情</button>
+            </div>
+        </div>
+
+        <!-- 贴年花与庙会 - 第三张实景图 -->
+        <div class="custom-card">
+            <div class="card-img" style="order: 2;">
+                <img src="https://pic1.imgdb.cn/item/6981d24d4f83a817d7f82bfb.jpg" alt="贴年花与庙会">
+            </div>
+            <div class="card-content" style="order: 1;">
+                <h2>红妆添喜 庙会寻味</h2>
+                <p>腊月二十八起，曲阳人家便开始贴年花——民间画工绘制的“年年有鱼”年画贴满墙面，手巧的妇女剪制红纸窗花点缀窗棂，大红春联则要等到除夕当天张贴，寓意辞旧迎新。</p>
+                <p>正月里的西大街庙会热闹非凡，瞻岳门内吆喝声不绝于耳，冰糖葫芦、蜜汁烤梨等特色美食香气扑鼻。游客可坐花轿、看古装巡游，与身着汉服的游人共赏皮影戏、拉洋片，孩子们在投壶、套圈游戏中找回儿时乐趣，古街烟火气中藏着最地道的幸福年。</p>
+                <span class="tag">贴年习俗</span>
+                <span class="tag">美食集市</span>
+                <span class="tag">沉浸式体验</span>
+                <button class="custom-btn" onclick="window.open('https://www.baidu.com/s?wd=曲阳西大街庙会 游玩攻略','_blank')">庙会游玩攻略</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+        <p>🏮 曲阳年俗——藏在非遗与烟火里的新春记忆 🏮</p>
+        <p class="copyright">© 2026 曲阳家乡年俗网 | 千年古县 年味永续</p>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+    <script>
+        // 页面加载动画
+        window.onload = function(){
+            const cards = document.querySelectorAll('.custom-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+        }
+
+        // 返回顶部按钮显示/隐藏
+        window.onscroll = function(){
+            const backBtn = document.querySelector('.back-to-top');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backBtn.style.display = 'flex';
+            } else {
+                backBtn.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
